@@ -1,4 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coming soon · Public Authorities & Council Chamber · Cedwyn</title><meta name="description" content="Public Authorities & Council Chamber: coming soon. Records are in the one central catalogue at bucklerfamily.estate/catalogue/."><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><meta name="theme-color" content="#1e4d45"><style>body.cs{margin:0;background:#f4f1ea;color:#1b1b1b;font:16px/1.5 Georgia,'Times New Roman',serif}.cs-w{max-width:640px;margin:0 auto;padding:18vh 20px 24vh;text-align:center}.cs-w h1{font:400 clamp(32px,9vw,52px)/1.15 'Palatino Linotype','Book Antiqua',Georgia,serif;margin:0 0 12px;letter-spacing:.03em}.cs-w p{margin:0;color:#5a5a5a;letter-spacing:.12em;text-transform:uppercase;font-size:13px}</style></head>
-<body class="cs">
-<main class="cs-w" data-coming-soon="authorities"><h1>Coming soon</h1><p>Public Authorities & Council Chamber</p><p style="text-transform:none;letter-spacing:0;margin-top:18px;font-size:16px">Every record is in the one catalogue: <a href="https://bucklerfamily.estate/catalogue/">bucklerfamily.estate/catalogue/</a></p></main><!-- One central catalogue of artifacts and evidence; nothing was deleted. Source: bucklerfamily.estate/catalogue/ (records read from /api/catalogue). --><script>(function(){var n=0;(function t(){var b=document.querySelector(".ghf-v2-name b");if(b&&b.textContent!=="Coming soon")b.textContent="Coming soon";if(++n<60)setTimeout(t,250);})();})();</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Public Authorities & Council Chamber · Cedwyn</title><meta name="description" content="Every public body and record holder asked about Tŷ Mawr (Great House Farm), Llandough, with the records the central catalogue holds for each."><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1e4d45">
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#1b1b1b;--muted:#5d5a52;--line:#ddd6c6;--acc:#1e4d45;--acc2:#e3ece8;--pill:#efe8d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1c211f;--ink:#ece8de;--muted:#a8a294;--line:#2e3532;--acc:#8fc7b5;--acc2:#21302b;--pill:#2a2f2c}}
+:root[data-theme="dark"]{--bg:#141816;--card:#1c211f;--ink:#ece8de;--muted:#a8a294;--line:#2e3532;--acc:#8fc7b5;--acc2:#21302b;--pill:#2a2f2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:22px 16px 64px}
+h1{font:400 clamp(26px,7vw,38px)/1.15 'Palatino Linotype','Book Antiqua',Georgia,serif;margin:4px 0 6px}
+.lede{color:var(--muted);margin:0 0 16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.stats span{background:var(--pill);border-radius:999px;padding:3px 11px;font-size:14px}
+.search{width:100%;font:inherit;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);margin:0 0 14px}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+ul{list-style:none;margin:0;padding:0}
+.auth{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden}
+.auth>button{all:unset;box-sizing:border-box;display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer}
+.auth>button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.name{font-weight:600;overflow-wrap:anywhere}.n{flex:none;background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 10px;font:600 14px/1.6 system-ui,sans-serif}
+.n.zero{background:var(--pill);color:var(--muted)}
+.recs{border-top:1px solid var(--line);padding:4px 14px 10px}
+.rec{padding:9px 0;border-bottom:1px dashed var(--line)}.rec:last-child{border-bottom:0}
+.rec a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.id{font:600 12px/1 ui-monospace,monospace;background:var(--pill);border-radius:4px;padding:2px 5px;margin-right:6px}
+.none{color:var(--muted);font-style:italic;padding:8px 0}
+.note{color:var(--muted);font-size:14px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.note a{color:var(--acc)}
+</style></head>
+<body><main>
+<h1>Public Authorities &amp; Council Chamber</h1>
+<p class="lede">Every public body and record holder asked about Tŷ Mawr (Great House Farm), Llandough-juxta-Penarth, and the records the <a href="https://bucklerfamily.estate/catalogue/" style="color:var(--acc)">central catalogue</a> holds that name each one. Tap a body to see its records.</p>
+<div class="stats" id="stats" aria-live="polite"><span>Loading…</span></div>
+<input class="search" id="q" type="search" placeholder="Search bodies and records" aria-label="Search bodies and records" autocomplete="off">
+<ul id="list"></ul>
+<p class="note">This page lists what the central catalogue holds; it is a view, not a second catalogue. A record appears under every body its title or holder names, so the total above counts each record once. A body with few or no records may be catalogued under another name. A missing or withheld record is a research lead, not a finding. Data: <a href="/authorities/data/central.json">data/central.json</a>, rebuilt from the catalogue every six hours<span id="synced"></span>.</p>
+</main>
+<script>
+(function(){
+var DATA='/authorities/data/central.json', CAT='https://bucklerfamily.estate/catalogue/?id=';
+var list=document.getElementById('list'), q=document.getElementById('q'), stats=document.getElementById('stats');
+var auths=[], open={};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function href(r){var p=r.page;if(!p)return CAT+encodeURIComponent(r.id);if(/^https?:\/\//.test(p))return p;return 'https://bucklerfamily.estate'+(p.charAt(0)==='/'?p:'/'+p)}
+function match(r,t){return !t||((r.id+' '+(r.title||'')+' '+(r.holder||'')+' '+(r.date_display||'')).toLowerCase().indexOf(t)>-1)}
+function render(){
+  var t=q.value.trim().toLowerCase(); list.textContent='';
+  auths.forEach(function(a){
+    var nameHit=!t||a.name.toLowerCase().indexOf(t)>-1;
+    var recs=nameHit?a.records:a.records.filter(function(r){return match(r,t)});
+    if(!nameHit&&!recs.length)return;
+    var li=el('li','auth'), b=el('button'), id='r-'+a.slug;
+    b.setAttribute('aria-expanded',(open[a.slug]||(t&&!nameHit))?'true':'false');b.setAttribute('aria-controls',id);
+    b.appendChild(el('span','name',a.name));b.appendChild(el('span','n'+(recs.length?'':' zero'),String(recs.length)));
+    li.appendChild(b);
+    var box=el('div','recs');box.id=id;box.hidden=b.getAttribute('aria-expanded')!=='true';
+    b.onclick=function(){open[a.slug]=box.hidden;box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden&&!box.childNodes.length)fill(box,recs)};
+    if(!box.hidden)fill(box,recs);
+    li.appendChild(box);list.appendChild(li);
+  });
+  if(!list.childNodes.length)list.appendChild(el('li','none','Nothing matches. Try another spelling, or search the central catalogue.'));
+}
+function fill(box,recs){
+  if(!recs.length){box.appendChild(el('div','none','No catalogue record names this body yet.'));return}
+  recs.forEach(function(r){var d=el('div','rec'),a=el('a');a.href=href(r);
+    a.appendChild(el('span','id',r.id));a.appendChild(document.createTextNode(r.title||r.id));d.appendChild(a);
+    var m=[r.date_display,r.status].filter(Boolean).join(' · ');if(m)d.appendChild(el('div','meta',m));box.appendChild(d)});
+}
+fetch(DATA,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+  var ids={};
+  auths=Object.keys(d.authorities||{}).map(function(k){var a=d.authorities[k];a.slug=k;(a.records||[]).forEach(function(r){ids[r.id]=1});return a})
+    .sort(function(x,y){return y.count-x.count||x.name.localeCompare(y.name)});
+  var n=d.distinct_records||Object.keys(ids).length;
+  stats.textContent='';[auths.length+' bodies',n+' records'].forEach(function(s){stats.appendChild(el('span',null,s))});
+  if(d.synced_utc)document.getElementById('synced').textContent=' (last rebuilt '+d.synced_utc.replace('T',' ').replace('Z',' UTC')+')';
+  render();
+}).catch(function(){stats.textContent='';stats.appendChild(el('span',null,'Records could not be loaded'));
+  list.appendChild(el('li','none','The records list did not load. Every record is in the central catalogue at bucklerfamily.estate/catalogue/.'))});
+q.addEventListener('input',render);
+})();
+</script>
 </body></html>
